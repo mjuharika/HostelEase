@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title> HostelEase | Admin Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary": "#e7ffea",
+                        "inverse-primary": "#8cb8fb",
+                        "tertiary-fixed": "#e5f4c9",
+                        "secondary-container": "#a1f5bc",
+                        "surface-dim": "#d4dbdf",
+                        "on-error-container": "#6e0a12",
+                        "tertiary-dim": "#4b5737",
+                        "secondary-fixed-dim": "#93e6af",
+                        "on-primary": "#f8f8ff",
+                        "primary-dim": "#215490",
+                        "primary-fixed-dim": "#7eaaec",
+                        "surface-container": "#eaeff2",
+                        "outline": "#747c80",
+                        "inverse-surface": "#0b0f10",
+                        "tertiary-fixed-dim": "#d7e5bb",
+                        "error-container": "#fa746f",
+                        "on-primary-fixed": "#001e3f",
+                        "on-primary-fixed-variant": "#003e76",
+                        "on-tertiary-container": "#505d3c",
+                        "error-dim": "#67040d",
+                        "on-surface": "#2c3437",
+                        "tertiary": "#576342",
+                        "on-tertiary": "#f0ffd3",
+                        "on-tertiary-fixed-variant": "#5a6745",
+                        "outline-variant": "#acb3b7",
+                        "surface-tint": "#30609d",
+                        "surface-container-highest": "#dce4e8",
+                        "inverse-on-surface": "#9a9d9f",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#a83836",
+                        "on-background": "#2c3437",
+                        "primary-container": "#8cb8fb",
+                        "on-surface-variant": "#596064",
+                        "surface-bright": "#f7f9fb",
+                        "on-error": "#fff7f6",
+                        "secondary-dim": "#006036",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#3e4a2b",
+                        "on-secondary-fixed": "#004a28",
+                        "primary": "#30609d",
+                        "secondary-fixed": "#a1f5bc",
+                        "on-secondary-container": "#005e35",
+                        "secondary": "#136d41",
+                        "surface-container-high": "#e3e9ed",
+                        "on-secondary-fixed-variant": "#0c693d",
+                        "surface-container-low": "#f0f4f7",
+                        "on-primary-container": "#003567",
+                        "primary-fixed": "#8cb8fb",
+                        "tertiary-container": "#e5f4c9",
+                        "surface": "#f7f9fb",
+                        "surface-variant": "#dce4e8"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-[0px_12px_32px_rgba(44,52,55,0.06)] flex items-center justify-between px-6 h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#30609d]" data-icon="door_front">door_front</span>
+<span class="text-xl font-extrabold text-[#30609d] tracking-tight font-['Manrope']">The Concierge</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#596064] dark:text-slate-400 font-medium hover:text-[#30609d] transition-colors" href="../submit_complaint/code.html">File Report</a>
+
+<a class="text-[#596064] dark:text-slate-400 font-medium hover:text-[#30609d] transition-colors" href="../my_complaints/code.html">My Issues</a>
+
+<a class="text-[#30609d] dark:text-blue-400 font-bold border-b-2 border-[#30609d]" href="../admin_dashboard/code.html">Admin</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="professional headshot of a friendly administrative staff member with a kind expression and neat attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLatpXA_0AUYFMa_C9cjmCJ6nuw0QgBIm2QP9KV-FXLE1oaHP3E_ojzr_2LXVcuiPaAe-Td5ArZear7XYwSoJ66KUPFILKl2xVS6lRy7FQiaVLmu-zR61_BcM0OY5wO4cCE843h75aqJSjlu9eGkTUdFsya0hStCfC17xcCxGu-SzSbTZ-wK4YU0R3D2AiUlEoHr3i3zxerKYBGBgs4oFHdmIYB-RVdk8VZuNhm62Dhjeph9jfSlEUXUBImYl1vU1DXYtFR34liOaC"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-4 md:px-8 max-w-7xl mx-auto">
+<!-- Dashboard Greeting -->
+<div class="mb-10">
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Administrative Dashboard</h1>
+<p class="text-on-surface-variant text-lg">Overseeing hostel wellness and facility maintenance.</p>
+</div>
+<!-- Summary Statistics (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0px_12px_32px_rgba(44,52,55,0.04)] flex flex-col justify-between border-l-4 border-primary">
+<div>
+<span class="text-on-surface-variant font-medium text-sm tracking-wider uppercase">Total Complaints</span>
+<h2 class="text-5xl font-extrabold mt-4 text-on-surface">128</h2>
+</div>
+<div class="mt-6 flex items-center gap-2 text-primary font-semibold">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span>+12% from last week</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0px_12px_32px_rgba(44,52,55,0.04)] flex flex-col justify-between border-l-4 border-error">
+<div>
+<span class="text-on-surface-variant font-medium text-sm tracking-wider uppercase">Pending Attention</span>
+<h2 class="text-5xl font-extrabold mt-4 text-on-surface">34</h2>
+</div>
+<div class="mt-6 flex items-center gap-2 text-error font-semibold">
+<span class="material-symbols-outlined text-sm" data-icon="priority_high">priority_high</span>
+<span>8 High Priority</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0px_12px_32px_rgba(44,52,55,0.04)] flex flex-col justify-between border-l-4 border-secondary">
+<div>
+<span class="text-on-surface-variant font-medium text-sm tracking-wider uppercase">Resolved Issues</span>
+<h2 class="text-5xl font-extrabold mt-4 text-on-surface">94</h2>
+</div>
+<div class="mt-6 flex items-center gap-2 text-secondary font-semibold">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span>Average resolution: 1.4 days</span>
+</div>
+</div>
+</div>
+<!-- Complaints Table Container -->
+<section class="bg-surface-container-lowest rounded-2xl shadow-[0px_12px_32px_rgba(44,52,55,0.06)] overflow-hidden">
+<div class="px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface-container-low/50">
+<h3 class="text-xl font-bold">Active Complaint Registry</h3>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border-none ring-1 ring-outline-variant/20 rounded-lg text-sm focus:ring-primary/40 focus:ring-2 w-full md:w-64 outline-none transition-all" placeholder="Search by name or room..." type="text"/>
+</div>
+<button class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-lg text-sm font-semibold text-on-surface hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                        Filter
+                    </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse text-left">
+<thead>
+<tr class="bg-surface-container-low/30 border-b border-surface-container-highest">
+<th class="px-8 py-4 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Student Details</th>
+<th class="px-8 py-4 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Category</th>
+<th class="px-8 py-4 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Complaint Description</th>
+<th class="px-8 py-4 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Status</th>
+<th class="px-8 py-4 text-xs font-bold uppercase tracking-widest text-on-surface-variant text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Entry 1 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary font-bold">AK</div>
+<div>
+<p class="font-bold text-on-surface">Arjun Kapoor</p>
+<p class="text-xs text-on-surface-variant">Room 402-B</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-xs font-semibold text-on-surface-variant">Plumbing</span>
+</td>
+<td class="px-8 py-6 max-w-xs">
+<p class="text-sm line-clamp-2 text-on-surface">The shower head has a significant leak and low water pressure since Tuesday morning.</p>
+</td>
+<td class="px-8 py-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error-container text-on-error-container text-xs font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                    Pending
+                                </div>
+</td>
+<td class="px-8 py-6 text-right">
+<select class="text-xs font-bold bg-primary text-on-primary px-3 py-1.5 rounded-lg border-none focus:ring-0 cursor-pointer appearance-none">
+<option>Mark Resolved</option>
+<option selected="">Pending</option>
+</select>
+</td>
+</tr>
+<!-- Entry 2 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary font-bold">SM</div>
+<div>
+<p class="font-bold text-on-surface">Sarah Mitchell</p>
+<p class="text-xs text-on-surface-variant">Room 112-A</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-xs font-semibold text-on-surface-variant">Electrical</span>
+</td>
+<td class="px-8 py-6 max-w-xs">
+<p class="text-sm line-clamp-2 text-on-surface">Flickering lights in the study area making it difficult to concentrate at night.</p>
+</td>
+<td class="px-8 py-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                    Resolved
+                                </div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="text-xs font-bold text-primary hover:underline px-3 py-1.5">View Audit</button>
+</td>
+</tr>
+<!-- Entry 3 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary font-bold">RL</div>
+<div>
+<p class="font-bold text-on-surface">Rohan Lee</p>
+<p class="text-xs text-on-surface-variant">Room 305</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-xs font-semibold text-on-surface-variant">Internet</span>
+</td>
+<td class="px-8 py-6 max-w-xs">
+<p class="text-sm line-clamp-2 text-on-surface">Wi-Fi signal is extremely weak in the corner of the room. Unstable for video calls.</p>
+</td>
+<td class="px-8 py-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error-container text-on-error-container text-xs font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                    Pending
+                                </div>
+</td>
+<td class="px-8 py-6 text-right">
+<select class="text-xs font-bold bg-primary text-on-primary px-3 py-1.5 rounded-lg border-none focus:ring-0 cursor-pointer appearance-none">
+<option>Mark Resolved</option>
+<option selected="">Pending</option>
+</select>
+</td>
+</tr>
+<!-- Entry 4 -->
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary font-bold">EP</div>
+<div>
+<p class="font-bold text-on-surface">Elena Perez</p>
+<p class="text-xs text-on-surface-variant">Room 221-C</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-xs font-semibold text-on-surface-variant">Furniture</span>
+</td>
+<td class="px-8 py-6 max-w-xs">
+<p class="text-sm line-clamp-2 text-on-surface">Wardrobe handle came off. Requires re-screwing or replacement of the hardware.</p>
+</td>
+<td class="px-8 py-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                    Resolved
+                                </div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="text-xs font-bold text-primary hover:underline px-3 py-1.5">View Audit</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-6 bg-surface-container-low/30 flex items-center justify-between border-t border-surface-container-highest">
+<span class="text-sm text-on-surface-variant">Showing 4 of 34 pending complaints</span>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg hover:bg-surface-container-high disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-[#dce4e8]/30 flex justify-around items-center px-4 pb-safe z-50">
+<a class="flex flex-col items-center justify-center text-[#596064] px-4 py-1" href="../submit_complaint/code.html">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">File Report</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#596064] px-4 py-1" href="../my_complaints/code.html">
+<span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">My Issues</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#30609d] bg-[#f0f4f7] rounded-xl px-4 py-1" href="../admin_dashboard/code.html">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Admin</span>
+</a>
+</nav>
+</body></html>

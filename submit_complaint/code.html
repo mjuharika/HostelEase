@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>File Report | HostelEase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-secondary": "#e7ffea",
+            "inverse-primary": "#8cb8fb",
+            "tertiary-fixed": "#e5f4c9",
+            "secondary-container": "#a1f5bc",
+            "surface-dim": "#d4dbdf",
+            "on-error-container": "#6e0a12",
+            "tertiary-dim": "#4b5737",
+            "secondary-fixed-dim": "#93e6af",
+            "on-primary": "#f8f8ff",
+            "primary-dim": "#215490",
+            "primary-fixed-dim": "#7eaaec",
+            "surface-container": "#eaeff2",
+            "outline": "#747c80",
+            "inverse-surface": "#0b0f10",
+            "tertiary-fixed-dim": "#d7e5bb",
+            "error-container": "#fa746f",
+            "on-primary-fixed": "#001e3f",
+            "on-primary-fixed-variant": "#003e76",
+            "on-tertiary-container": "#505d3c",
+            "error-dim": "#67040d",
+            "on-surface": "#2c3437",
+            "tertiary": "#576342",
+            "on-tertiary": "#f0ffd3",
+            "on-tertiary-fixed-variant": "#5a6745",
+            "outline-variant": "#acb3b7",
+            "surface-tint": "#30609d",
+            "surface-container-highest": "#dce4e8",
+            "inverse-on-surface": "#9a9d9f",
+            "surface-container-lowest": "#ffffff",
+            "error": "#a83836",
+            "on-background": "#2c3437",
+            "primary-container": "#8cb8fb",
+            "on-surface-variant": "#596064",
+            "surface-bright": "#f7f9fb",
+            "on-error": "#fff7f6",
+            "secondary-dim": "#006036",
+            "background": "#f7f9fb",
+            "on-tertiary-fixed": "#3e4a2b",
+            "on-secondary-fixed": "#004a28",
+            "primary": "#30609d",
+            "secondary-fixed": "#a1f5bc",
+            "on-secondary-container": "#005e35",
+            "secondary": "#136d41",
+            "surface-container-high": "#e3e9ed",
+            "on-secondary-fixed-variant": "#0c693d",
+            "surface-container-low": "#f0f4f7",
+            "on-primary-container": "#003567",
+            "primary-fixed": "#8cb8fb",
+            "tertiary-container": "#e5f4c9",
+            "surface": "#f7f9fb",
+            "surface-variant": "#dce4e8"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7f9fb;
+      color: #2c3437;
+      min-height: max(884px, 100dvh);
+    }
+    .form-input-focus:focus {
+      outline: none;
+      border-color: rgba(48, 96, 157, 0.4);
+      ring: 0;
+    }
+  </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col">
+
+  <!-- TopAppBar -->
+  <header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md shadow-[0px_12px_32px_rgba(44,52,55,0.06)] flex items-center justify-between px-6 h-16">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-[#30609d] text-2xl" data-icon="door_front">door_front</span>
+      <h1 class="font-['Manrope'] font-extrabold text-xl tracking-tight text-[#30609d]">The Concierge</h1>
+    </div>
+
+    <div class="hidden md:flex items-center gap-8">
+      <nav class="flex gap-6 font-['Inter'] font-medium text-sm">
+        <a class="text-[#30609d]" href="../submit_complaint/code.html">File Report</a>
+        <a class="text-[#596064] hover:text-[#30609d] transition-colors" href="../my_complaints/code.html">My Issues</a>
+        <a class="text-[#596064] hover:text-[#30609d] transition-colors" href="../admin_dashboard/code.html">Admin</a>
+      </nav>
+      <div class="h-8 w-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+        <span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="person">person</span>
+      </div>
+    </div>
+
+    <button class="md:hidden text-on-surface-variant">
+      <span class="material-symbols-outlined" data-icon="menu">menu</span>
+    </button>
+  </header>
+
+  <!-- Main Content Canvas -->
+  <main class="flex-grow pt-24 pb-32 px-4 md:px-8 max-w-4xl mx-auto w-full">
+    <!-- Page Header -->
+    <div class="mb-10 text-center md:text-left">
+      <span class="font-['Inter'] text-[11px] font-bold uppercase tracking-[0.2em] text-secondary mb-2 block">Resolution Center</span>
+      <h2 class="font-['Manrope'] font-extrabold text-3xl md:text-4xl text-on-surface tracking-tight mb-4">New Service Request</h2>
+      <p class="text-on-surface-variant max-w-md md:ml-0 mx-auto leading-relaxed">
+        Describe the issue you're facing. Our concierge team will prioritize your request for a swift resolution.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Form Section -->
+      <div class="lg:col-span-8 space-y-6">
+        <div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-[0px_12px_32px_rgba(44,52,55,0.04)]">
+          <form class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Name Field -->
+              <div class="space-y-2">
+                <label class="font-['Inter'] text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">Student Name</label>
+                <div class="relative">
+                  <input class="w-full bg-surface-container-lowest border border-outline-variant/15 rounded-lg px-4 py-3 text-on-surface placeholder:text-outline-variant focus:border-primary/40 focus:ring-0 transition-all font-body" placeholder="e.g. Alexander Pierce" type="text"/>
+                </div>
+              </div>
+
+              <!-- Room Number -->
+              <div class="space-y-2">
+                <label class="font-['Inter'] text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">Room Number</label>
+                <input class="w-full bg-surface-container-lowest border border-outline-variant/15 rounded-lg px-4 py-3 text-on-surface placeholder:text-outline-variant focus:border-primary/40 focus:ring-0 transition-all font-body" placeholder="e.g. 402-B" type="text"/>
+              </div>
+            </div>
+
+            <!-- Complaint Type Dropdown -->
+            <div class="space-y-2">
+              <label class="font-['Inter'] text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">Category of Issue</label>
+              <div class="relative group">
+                <select class="w-full appearance-none bg-surface-container-lowest border border-outline-variant/15 rounded-lg px-4 py-3 text-on-surface focus:border-primary/40 focus:ring-0 transition-all font-body cursor-pointer">
+                  <option disabled selected value="">Select a category...</option>
+                  <option value="electrical">Electrical &amp; Lighting</option>
+                  <option value="plumbing">Plumbing &amp; Water</option>
+                  <option value="internet">Network &amp; Connectivity</option>
+                  <option value="housekeeping">Housekeeping &amp; Cleaning</option>
+                  <option value="furniture">Furniture &amp; Carpentry</option>
+                </select>
+                <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-outline-variant">
+                  <span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="space-y-2">
+              <label class="font-['Inter'] text-xs font-semibold uppercase tracking-wider text-on-surface-variant ml-1">Detailed Description</label>
+              <textarea class="w-full bg-surface-container-lowest border border-outline-variant/15 rounded-lg px-4 py-3 text-on-surface placeholder:text-outline-variant focus:border-primary/40 focus:ring-0 transition-all font-body resize-none" placeholder="Please describe the issue in detail. For example: 'The ceiling light in the study corner has been flickering since yesterday morning.'" rows="5"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-4">
+              <button class="w-full md:w-auto px-10 py-4 bg-gradient-to-br from-[#30609d] to-[#215490] text-white font-['Manrope'] font-bold rounded-lg shadow-lg hover:shadow-xl active:scale-95 transition-all flex items-center justify-center gap-3" type="submit">
+                <span>Submit Complaint</span>
+                <span class="material-symbols-outlined text-xl" data-icon="send">send</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sidebar Info/Tips -->
+      <div class="lg:col-span-4 space-y-6">
+        <!-- Status Preview Card -->
+        <div class="bg-surface-container-low rounded-xl p-6 border border-white/50">
+          <h3 class="font-['Manrope'] font-bold text-lg text-on-surface mb-4">Response Time</h3>
+          <div class="space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+                <span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-tight text-on-surface-variant">Electrical</p>
+                <p class="text-sm font-semibold">Under 2 Hours</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+                <span class="material-symbols-outlined" data-icon="wifi">wifi</span>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-tight text-on-surface-variant">Internet</p>
+                <p class="text-sm font-semibold">Under 4 Hours</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+                <span class="material-symbols-outlined" data-icon="cleaning_services">cleaning_services</span>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-tight text-on-surface-variant">General</p>
+                <p class="text-sm font-semibold">Within 24 Hours</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Helpful Image -->
+        <div class="rounded-xl overflow-hidden relative h-48 group">
+          <img alt="Maintenance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="close-up of a professional technician hands working on building infrastructure in a clean modern environment with soft blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi29bRkRITLDIHsv_7-3PED6uEqM7XI8SMBALT522tGJmdSX-Saky018_m-gbLnA-M1QJHT-eBj73V57sviH5RpHWTS9CVXh3jxaP8Gv8zKHCLQiRmvPGv2zyPtoMD2nrFJlXG6MpUMhecT50WWndfoM_wh_O8fFKrurdOeKA1RHBPIPGDuKUz-7tan_MsZVqm7f6bbROJbpOcHPekQlzX6diUE143xeAPIw_9JyVscjNKvL319MJ0kNe8I1pwqwtUP5GVX6EjorOM"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#30609d]/80 to-transparent flex items-end p-6">
+            <p class="text-white font-['Inter'] text-sm font-medium">Our maintenance team is on standby 24/7 for emergency repairs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BottomNavBar (Mobile Only) -->
+  <nav class="md:hidden fixed bottom-0 left-0 w-full h-20 bg-white/80 backdrop-blur-md flex justify-around items-center px-4 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.03)] rounded-t-2xl z-50">
+    <a class="flex flex-col items-center justify-center text-[#30609d] bg-[#f0f4f7] rounded-xl px-4 py-1 active:scale-90 transition-transform" href="../submit_complaint/code.html">
+      <span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+      <span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">File Report</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#596064] px-4 py-1 hover:text-[#30609d] active:scale-90 transition-transform" href="../my_complaints/code.html">
+      <span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span>
+      <span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">My Issues</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#596064] px-4 py-1 hover:text-[#30609d] active:scale-90 transition-transform" href="../admin_dashboard/code.html">
+      <span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+      <span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Admin</span>
+    </a>
+  </nav>
+
+</body>
+</html>
